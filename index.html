@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Undangan Bukber Keluarga H. Ismail</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body,html{
+height:100%;
+overflow:hidden;
+}
+
+.page-container{
+height:100%;
+width:100%;
+transition:transform .8s ease;
+}
+
+section{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+background-size:cover;
+background-position:center;
+}
+
+#p1{
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("sampul.PNG");
+}
+
+#p2{background:#f4f8f4;}
+#p3{background:#eef5ee;}
+#p4{background:#ffffff;}
+#p5{background:#f4f8f4;}
+
+#p6{
+background:("foto.JPG");
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:25px;
+max-width:420px;
+width:100%;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+h1,h2{
+color:#2e7d32;
+margin-bottom:15px;
+}
+
+p{
+color:#555;
+line-height:1.6;
+}
+
+.btn{
+padding:12px 25px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:600;
+margin-top:20px;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.05);
+}
+
+.btn-prev{
+background:#777;
+}
+
+.btn-nav{
+display:flex;
+gap:10px;
+justify-content:center;
+margin-top:25px;
+}
+
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+margin-top:20px;
+}
+
+.time-box{
+background:#2e7d32;
+color:white;
+padding:10px;
+border-radius:10px;
+}
+
+.time-box span{
+font-size:22px;
+font-weight:700;
+display:block;
+}
+
+.map{
+margin-top:15px;
+border-radius:15px;
+overflow:hidden;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:15px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="lebaran.mp3" type="audio/mpeg">
+</audio>
+
+<div class="page-container" id="container">
+
+<!-- Sampul -->
+<section id="p1">
+<div class="card">
+
+<h1>Undangan Buka Puasa Bersama</h1>
+<h2>Keluarga Besar H. Ismail</h2>
+
+<p style="font-style:italic">
+"Menyambung silaturahmi dan meraih keberkahan Dihari Yang Fitri"
+</p>
+
+<button class="btn" onclick="openInvite()">Buka Undangan</button>
+
+</div>
+</section>
+
+<!-- Waktu -->
+<section id="p2">
+<div class="card">
+
+<h2>Waktu Acara</h2>
+
+<p><b>Jum'at, 20 Maret 2026</b></p>
+<p>17.00 WITA - Selesai</p>
+
+<div class="countdown">
+
+<div class="time-box">
+<span id="days">00</span>Hari
+</div>
+
+<div class="time-box">
+<span id="hours">00</span>Jam
+</div>
+
+<div class="time-box">
+<span id="minutes">00</span>Menit
+</div>
+
+<div class="time-box">
+<span id="seconds">00</span>Detik
+</div>
+
+</div>
+
+<div class="btn-nav">
+<button class="btn btn-prev" onclick="goTo(0)">Kembali</button>
+<button class="btn" onclick="goTo(2)">Lokasi</button>
+</div>
+
+</div>
+</section>
+
+<!-- Lokasi -->
+<section id="p3">
+<div class="card">
+
+<h2>Lokasi</h2>
+
+<p>
+Kediaman<br>
+<b>H. Ismail & Hj. Hamdiah</b><br>
+Jl. Ahmad Yani Desa Tinigi<br>
+Kab. Tolitoli
+</p>
+
+<div class="map">
+
+<iframe
+width="100%"
+height="200"
+src="https://maps.google.com/maps?q=1.124444,120.831917&z=15&output=embed">
+</iframe>
+
+</div>
+
+<button class="btn"
+onclick="window.open('https://maps.google.com/?q=1.124444,120.831917')">
+Buka Google Maps
+</button>
+
+<div class="btn-nav">
+<button class="btn btn-prev" onclick="goTo(1)">Kembali</button>
+<button class="btn" onclick="goTo(3)">QR Code</button>
+</div>
+
+</div>
+</section>
+
+<!-- QR -->
+<section id="p4">
+<div class="card">
+
+<h2>QR Code Tamu</h2>
+
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BukberHIsmail2026">
+
+<p style="margin-top:10px;font-size:13px">
+Tunjukkan QR ini saat datang
+</p>
+
+<div class="btn-nav">
+<button class="btn btn-prev" onclick="goTo(2)">Kembali</button>
+<button class="btn" onclick="goTo(4)">Galeri</button>
+</div>
+
+</div>
+</section>
+
+<!-- Galeri -->
+<section id="p5">
+<div class="card">
+
+<h2>moment</h2>
+
+<div class="gallery">
+<img src="sampul.png">
+<img src="penutup.png">
+<img src="foto.jpg">
+</div>
+
+<div class="btn-nav">
+<button class="btn btn-prev" onclick="goTo(3)">Kembali</button>
+<button class="btn" onclick="goTo(5)">Penutup</button>
+</div>
+
+</div>
+</section>
+
+<!-- Penutup -->
+<section id="p6">
+<div class="card">
+
+<h2>Terima Kasih</h2>
+
+<p>
+Terima kasih atas perhatian dan kehadirannya. Semoga kita semua dipertemukan dalam keberkahan Ramadan berikutnya.
+</p>
+
+<p style="margin-top:15px;font-weight:bold;color:#2e7d32">
+Wassalamu'alaikum Wr. Wb.
+</p>
+
+<div class="btn-nav">
+<button class="btn btn-prev" onclick="goTo(4)">Kembali</button>
+<button class="btn" onclick="goTo(0)">Kembali ke Awal</button>
+</div>
+
+</div>
+</section>
+
+</div>
+
+<script>
+
+const container=document.getElementById("container")
+const music=document.getElementById("music")
+
+function openInvite(){
+music.play()
+goTo(1)
+}
+
+function goTo(i){
+container.style.transform=`translateY(-${i*100}vh)`
+}
+
+const eventDate=new Date("March 20, 2026 17:00:00").getTime()
+
+setInterval(()=>{
+
+let now=new Date().getTime()
+let diff=eventDate-now
+
+let d=Math.floor(diff/(1000*60*60*24))
+let h=Math.floor((diff%(1000*60*60*24))/(1000*60*60))
+let m=Math.floor((diff%(1000*60*60))/(1000*60))
+let s=Math.floor((diff%(1000*60))/1000)
+
+document.getElementById("days").innerHTML=d
+document.getElementById("hours").innerHTML=h
+document.getElementById("minutes").innerHTML=m
+document.getElementById("seconds").innerHTML=s
+
+},1000)
+
+</script>
+
+</body>
+</html>
